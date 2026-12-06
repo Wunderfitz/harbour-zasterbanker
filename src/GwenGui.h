@@ -57,6 +57,8 @@ void finishCommand();
 qint64 forgetExpiredPins();
 /** Wipes all remembered PINs. */
 void forgetPins();
+/** Wipes the PIN of one bank access, by AqBanking's token name ("PIN_<bank code>_<login>"). */
+void forgetPinOf(const QByteArray &token);
 /**
  * The PINs kept beyond the current command, by AqBanking's token name
  * ("PIN_<bank code>_<login>"), with the milliseconds until they are wiped.

@@ -158,6 +158,12 @@ Page {
                         enabled: !banking.busy
                         onClicked: banking.changeTanMethod(bankAccessId)
                     }
+                    // as the pull-down menu's, for this bank access alone
+                    MenuItem {
+                        text: qsTr("Log out")
+                        visible: overviewPage.pinTimeLeft(bankAccessId) > 0
+                        onClicked: banking.forgetPin(bankAccessId)
+                    }
                     MenuItem {
                         text: qsTr("Remove this bank access")
                         enabled: !banking.busy

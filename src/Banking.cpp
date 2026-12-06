@@ -97,6 +97,11 @@ void Banking::forgetPins()
     thread.forgetPins();
 }
 
+void Banking::forgetPin(int bankAccessId)
+{
+    thread.forgetPin(static_cast<uint>(bankAccessId));
+}
+
 void Banking::handlePinsChanged(const QVariantMap &deadlines)
 {
     currentPinDeadlines = deadlines;

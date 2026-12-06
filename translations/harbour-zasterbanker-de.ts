@@ -110,7 +110,7 @@
 <context>
     <name>Banking</name>
     <message>
-        <location filename="../src/Banking.cpp" line="241"/>
+        <location filename="../src/Banking.cpp" line="246"/>
         <source>Your data was deleted, but its key could not be removed from Sailfish Secrets: %1</source>
         <translation>Ihre Daten wurden gelöscht, aber ihr Schlüssel konnte nicht aus Sailfish Secrets entfernt werden: %1</translation>
     </message>
@@ -118,217 +118,217 @@
 <context>
     <name>BankingThread</name>
     <message>
-        <location filename="../src/BankingThread.cpp" line="502"/>
+        <location filename="../src/BankingThread.cpp" line="528"/>
         <source>Your stored data cannot be decrypted.</source>
         <translation>Ihre gespeicherten Daten können nicht entschlüsselt werden.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="518"/>
+        <location filename="../src/BankingThread.cpp" line="544"/>
         <source>The banking library could not be started (%1).</source>
         <translation>Die Banking-Bibliothek konnte nicht gestartet werden (%1).</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="545"/>
-        <location filename="../src/BankingThread.cpp" line="735"/>
-        <location filename="../src/BankingThread.cpp" line="810"/>
-        <location filename="../src/BankingThread.cpp" line="909"/>
-        <location filename="../src/BankingThread.cpp" line="964"/>
-        <location filename="../src/BankingThread.cpp" line="1043"/>
-        <location filename="../src/BankingThread.cpp" line="1057"/>
+        <location filename="../src/BankingThread.cpp" line="571"/>
+        <location filename="../src/BankingThread.cpp" line="761"/>
+        <location filename="../src/BankingThread.cpp" line="836"/>
+        <location filename="../src/BankingThread.cpp" line="935"/>
+        <location filename="../src/BankingThread.cpp" line="990"/>
+        <location filename="../src/BankingThread.cpp" line="1069"/>
+        <location filename="../src/BankingThread.cpp" line="1083"/>
         <source>Banking is not available.</source>
         <translation>Das Banking ist nicht verfügbar.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="560"/>
+        <location filename="../src/BankingThread.cpp" line="586"/>
         <source>The bank access could not be created.</source>
         <translation>Der Bankzugang konnte nicht angelegt werden.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="565"/>
+        <location filename="../src/BankingThread.cpp" line="591"/>
         <source>Connecting to the bank...</source>
         <translation>Verbinde mit der Bank...</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="569"/>
+        <location filename="../src/BankingThread.cpp" line="595"/>
         <source>The bank did not accept the connection.</source>
         <translation>Die Bank hat die Verbindung nicht angenommen.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="582"/>
+        <location filename="../src/BankingThread.cpp" line="608"/>
         <source>Retrieving your accounts...</source>
         <translation>Rufe Ihre Konten ab...</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="588"/>
-        <location filename="../src/BankingThread.cpp" line="993"/>
+        <location filename="../src/BankingThread.cpp" line="614"/>
+        <location filename="../src/BankingThread.cpp" line="1019"/>
         <source>The bank did not list your accounts.</source>
         <translation>Die Bank hat Ihre Konten nicht übermittelt.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="589"/>
-        <location filename="../src/BankingThread.cpp" line="994"/>
+        <location filename="../src/BankingThread.cpp" line="615"/>
+        <location filename="../src/BankingThread.cpp" line="1020"/>
         <source>The bank listed no accounts for this access.</source>
         <translation>Die Bank hat für diesen Zugang keine Konten genannt.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="627"/>
-        <location filename="../src/BankingThread.cpp" line="656"/>
+        <location filename="../src/BankingThread.cpp" line="653"/>
+        <location filename="../src/BankingThread.cpp" line="682"/>
         <source>TAN method</source>
         <translation>TAN-Verfahren</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="628"/>
+        <location filename="../src/BankingThread.cpp" line="654"/>
         <source>Your bank named no TAN method for this access at the last contact. Update the accounts and bank data to ask it again.</source>
         <translation>Ihre Bank hat für diesen Zugang beim letzten Kontakt kein TAN-Verfahren genannt. Aktualisieren Sie Konten und Bankdaten, um erneut nachzufragen.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="650"/>
+        <location filename="../src/BankingThread.cpp" line="676"/>
         <source>You currently use %1.</source>
         <translation>Sie nutzen derzeit %1.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="651"/>
+        <location filename="../src/BankingThread.cpp" line="677"/>
         <source>Which of the TAN methods your bank allows for this access do you want to use? If one is missing, update the accounts and bank data first.</source>
         <translation>Welches der TAN-Verfahren, die Ihre Bank für diesen Zugang zulässt, möchten Sie nutzen? Fehlt eines, aktualisieren Sie zuerst Konten und Bankdaten.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="654"/>
+        <location filename="../src/BankingThread.cpp" line="680"/>
         <source>Your bank offers several ways to confirm with a TAN. Which one do you use?</source>
         <translation>Ihre Bank bietet mehrere Verfahren an, um mit einer TAN zu bestätigen. Welches nutzen Sie?</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="668"/>
+        <location filename="../src/BankingThread.cpp" line="694"/>
         <source>The TAN method could not be stored (%1).</source>
         <translation>Das TAN-Verfahren konnte nicht gespeichert werden (%1).</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="699"/>
+        <location filename="../src/BankingThread.cpp" line="725"/>
         <source>TAN medium</source>
         <translation>TAN-Medium</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="700"/>
+        <location filename="../src/BankingThread.cpp" line="726"/>
         <source>Your bank needs the name of the device or app you confirm with. You find it in the security settings of your online banking or of the bank&apos;s app, e.g. under &quot;Sicherheitsverfahren&quot; for BestSign. Enter it exactly as shown there, capitals included.</source>
         <translation>Ihre Bank braucht den Namen des Geräts oder der App, mit der Sie freigeben. Sie finden ihn in den Sicherheitseinstellungen Ihres Online-Bankings oder der App Ihrer Bank, bei BestSign z. B. unter „Sicherheitsverfahren“. Geben Sie ihn genau so ein, wie er dort steht, auch die Groß- und Kleinschreibung.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="711"/>
+        <location filename="../src/BankingThread.cpp" line="737"/>
         <source>The name can have up to %1 characters.</source>
         <translation>Der Name darf bis zu %1 Zeichen lang sein.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="717"/>
+        <location filename="../src/BankingThread.cpp" line="743"/>
         <source>The name contains a character that cannot be sent to the bank.</source>
         <translation>Der Name enthält ein Zeichen, das nicht an die Bank übertragen werden kann.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="724"/>
+        <location filename="../src/BankingThread.cpp" line="750"/>
         <source>The name of the TAN medium could not be stored (%1).</source>
         <translation>Der Name des TAN-Mediums konnte nicht gespeichert werden (%1).</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="750"/>
-        <location filename="../src/BankingThread.cpp" line="770"/>
+        <location filename="../src/BankingThread.cpp" line="776"/>
+        <location filename="../src/BankingThread.cpp" line="796"/>
         <source>There are no accounts.</source>
         <translation>Es gibt keine Konten.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="775"/>
+        <location filename="../src/BankingThread.cpp" line="801"/>
         <source>Retrieving balances...</source>
         <translation>Rufe Kontostände ab...</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="832"/>
+        <location filename="../src/BankingThread.cpp" line="858"/>
         <source>Retrieving transactions...</source>
         <translation>Rufe Umsätze ab...</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="866"/>
+        <location filename="../src/BankingThread.cpp" line="892"/>
         <source>The transactions could not be retrieved.</source>
         <translation>Die Umsätze konnten nicht abgerufen werden.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="863"/>
+        <location filename="../src/BankingThread.cpp" line="889"/>
         <source>The bank&apos;s answer could not be read.</source>
         <translation>Die Antwort der Bank konnte nicht gelesen werden.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="864"/>
+        <location filename="../src/BankingThread.cpp" line="890"/>
         <source>The bank does not offer transactions for this account.</source>
         <translation>Die Bank bietet für dieses Konto keine Umsätze an.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="801"/>
+        <location filename="../src/BankingThread.cpp" line="827"/>
         <source>The bank sent no balances.</source>
         <translation>Die Bank hat keine Kontostände übermittelt.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="915"/>
+        <location filename="../src/BankingThread.cpp" line="941"/>
         <source>Retrieving holdings...</source>
         <translation>Rufe Depotbestand ab...</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="949"/>
+        <location filename="../src/BankingThread.cpp" line="975"/>
         <source>The bank does not offer the holdings of this account.</source>
         <translation>Die Bank bietet den Bestand dieses Depots nicht an.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="950"/>
+        <location filename="../src/BankingThread.cpp" line="976"/>
         <source>The holdings could not be retrieved.</source>
         <translation>Der Depotbestand konnte nicht abgerufen werden.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="969"/>
+        <location filename="../src/BankingThread.cpp" line="995"/>
         <source>Updating accounts and bank data...</source>
         <translation>Aktualisiere Konten und Bankdaten...</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="1017"/>
+        <location filename="../src/BankingThread.cpp" line="1043"/>
         <source>Account %1</source>
         <translation>Konto %1</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="1020"/>
+        <location filename="../src/BankingThread.cpp" line="1046"/>
         <source>Accounts no longer listed</source>
         <translation>Nicht mehr genannte Konten</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="1021"/>
+        <location filename="../src/BankingThread.cpp" line="1047"/>
         <source>Your bank no longer lists these accounts for this access:</source>
         <translation>Ihre Bank nennt diese Konten für diesen Zugang nicht mehr:</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="1023"/>
+        <location filename="../src/BankingThread.cpp" line="1049"/>
         <source>Remove them from Zaster Banker? This changes nothing at the bank.</source>
         <translation>Aus Zaster Banker entfernen? Bei der Bank ändert das nichts.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="1024"/>
+        <location filename="../src/BankingThread.cpp" line="1050"/>
         <source>Remove</source>
         <translation>Entfernen</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="1024"/>
+        <location filename="../src/BankingThread.cpp" line="1050"/>
         <source>Keep</source>
         <translation>Behalten</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="1063"/>
+        <location filename="../src/BankingThread.cpp" line="1089"/>
         <source>The bank access could not be removed.</source>
         <translation>Der Bankzugang konnte nicht entfernt werden.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="1073"/>
+        <location filename="../src/BankingThread.cpp" line="1099"/>
         <source>The stored data could not be removed.</source>
         <translation>Die gespeicherten Daten konnten nicht entfernt werden.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="1379"/>
+        <location filename="../src/BankingThread.cpp" line="1403"/>
         <source>Cancelled.</source>
         <translation>Abgebrochen.</translation>
     </message>
     <message>
-        <location filename="../src/BankingThread.cpp" line="1384"/>
+        <location filename="../src/BankingThread.cpp" line="1408"/>
         <source>%1 (Error %2)</source>
         <translation>%1 (Fehler %2)</translation>
     </message>
@@ -626,12 +626,12 @@
         <translation>Kontostände aktualisieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="162"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="168"/>
         <source>Remove this bank access</source>
         <translation>Diesen Bankzugang entfernen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="166"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="172"/>
         <source>Removing %1</source>
         <translation>Entferne %1</translation>
     </message>
@@ -647,6 +647,7 @@
     </message>
     <message>
         <location filename="../qml/pages/OverviewPage.qml" line="105"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="163"/>
         <source>Log out</source>
         <translation>Abmelden</translation>
     </message>
@@ -656,52 +657,52 @@
         <translation>TAN-Verfahren ändern</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="201"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="207"/>
         <source>Logged in, %1 left</source>
         <translation>Angemeldet, noch %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="220"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="226"/>
         <source>No accounts. Press and hold the bank&apos;s name to update the accounts or to remove the bank access.</source>
         <translation>Keine Konten. Halten Sie den Namen der Bank gedrückt, um die Konten zu aktualisieren oder den Bankzugang zu entfernen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="266"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="272"/>
         <source>Account %1</source>
         <translation>Konto %1</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="317"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="323"/>
         <source>No bank access yet</source>
         <translation>Noch kein Bankzugang</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="318"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="324"/>
         <source>Pull down to add your bank</source>
         <translation>Herunterziehen, um Ihre Bank hinzuzufügen</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="323"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="329"/>
         <source>Stored data unreadable</source>
         <translation>Gespeicherte Daten unlesbar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="323"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="329"/>
         <source>Banking unavailable</source>
         <translation>Banking nicht verfügbar</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="325"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="331"/>
         <source>Pull down to delete all data and start afresh.</source>
         <translation>Herunterziehen, um alle Daten zu löschen und neu zu beginnen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="326"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="332"/>
         <source>Pull down to try again, or to delete all data and start afresh.</source>
         <translation>Herunterziehen, um es erneut zu versuchen oder um alle Daten zu löschen und neu zu beginnen.</translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="348"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="354"/>
         <source>Unlocking your data...</source>
         <translation>Entsperre Ihre Daten...</translation>
     </message>

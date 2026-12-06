@@ -653,7 +653,7 @@ the transactions page, which a depot has no use for.
   - The PIN dialog says so.
   - **The UI calls a kept PIN being logged in** (project owner, 2026-12-06:
     "PIN remembered" and "Forget PINs now" confused users). The countdown
-    reads "Logged in, 4:07 left", the menu entry "Log out", and the PIN
+    reads "Logged in, 4:07 left", the menu entries "Log out", and the PIN
     dialog says the user stays logged in for 5 minutes after the last
     action. Only the wording changed; in the code it is still the PIN.
   - **The overview shows how long each PIN is still kept** (added 2026-11-15
@@ -671,8 +671,11 @@ the transactions page, which a depot has no use for.
     down by itself, once a second while the page is in front. Nothing about the
     PINs themselves leaves `GwenGui`.
   - **"Log out"** in the overview's pull-down menu, while a PIN is
-    kept, wipes them all at once (`Banking::forgetPins()`); the banking thread
-    does it between commands, as it owns them.
+    kept, wipes them all at once (`Banking::forgetPins()`); "Log out" in a
+    bank access's context menu, while its PIN is kept, wipes that one alone
+    (`Banking::forgetPin()`, added 2026-12-06). The banking thread does both
+    between commands, as it owns the PINs, and finds the access's PIN by
+    AqBanking's token name (`GwenGui::forgetPinOf()`).
 - **PIN, TAN and the TAN medium's name reach AqBanking in ISO 8859-1** (found
   2026-11-11: a tester's PIN with umlauts and special characters failed with
   AqBanking's "Unable to encode"). FinTS messages are ISO 8859-1 (python-fints

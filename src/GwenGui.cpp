@@ -644,4 +644,12 @@ void forgetPins()
     pins.clear();
 }
 
+void forgetPinOf(const QByteArray &token)
+{
+    const auto pin = pins.find(token);
+    if (pin != pins.end()) {
+        forgetPin(pin);
+    }
+}
+
 }

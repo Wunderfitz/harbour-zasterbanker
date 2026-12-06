@@ -26,6 +26,7 @@
 #include <QImage>
 #include <QMutex>
 #include <QQueue>
+#include <QSet>
 #include <QString>
 #include <QStringList>
 #include <QThread>
@@ -110,6 +111,8 @@ public:
     void resetData();
     /* Wipes all remembered PINs at once; while a command runs, as soon as it ends. */
     void forgetPins();
+    /* The same for the PIN of one bank access. */
+    void forgetPin(uint bankAccessId);
     void respond(int interactionId, bool accepted, const QString &text, int choice);
     void cancelInteraction();
     void stop();
@@ -210,6 +213,7 @@ private:
     bool stopRequested;
     bool cancelRequested;
     bool forgetPinsRequested;
+    QSet<uint> forgetPinRequests;
     int pendingInteraction;
     bool interactionAnswered;
     Response interactionResponse;

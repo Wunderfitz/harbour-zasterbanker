@@ -119,6 +119,8 @@ public:
     Q_INVOKABLE void changeTanMethod(int bankAccessId);
     /** Wipes all remembered PINs; the next action with a bank asks for its PIN again. */
     Q_INVOKABLE void forgetPins();
+    /** Wipes the remembered PIN of one bank access. */
+    Q_INVOKABLE void forgetPin(int bankAccessId);
     Q_INVOKABLE void respond(int interactionId, bool accepted, const QString &text, int choice);
     /** Aborts whatever the bank is waiting for: the running operation fails as cancelled. */
     Q_INVOKABLE void cancel();

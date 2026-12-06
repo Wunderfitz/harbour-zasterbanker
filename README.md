@@ -45,7 +45,8 @@ new package name, not an update of the old one. There is nothing to migrate.
 - **You stay logged in for 5 minutes**, per bank access, once the bank has accepted
   the PIN - so a refresh right after opening the transactions does not ask again.
   The PIN is kept in memory only. The overview shows how long each login lasts, and
-  "Log out" in its pull-down menu ends them all at once.
+  "Log out" in its pull-down menu ends them all at once, or in a bank's context menu
+  that bank's alone.
 - **Cover.** The banks with their totals, and a cover action to refresh them.
 - **Remove a bank access**, from the context menu of its name, after a countdown that a
   tap undoes; **"Delete all data"** in the pull-down menu removes everything,

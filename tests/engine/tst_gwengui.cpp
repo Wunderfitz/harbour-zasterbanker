@@ -246,6 +246,26 @@ void rememberedPinTests()
     GwenGui::forgetPins();
     Check::that("Forgetting the PINs leaves none to report", GwenGui::rememberedPins().isEmpty());
     Check::that("and the next command asks again", !remembered(ALICE));
+    GwenGui::finishCommand();
+    GwenGui::forgetPins();
+
+    // "Log out" in a bank access's menu: that access's PIN alone.
+    answers << answer(QStringLiteral("12345"));
+    askPin(ALICE);
+    bankSays(ALICE, GWEN_Gui_PasswordStatus_Ok);
+    answers << answer(QStringLiteral("67890"));
+    askPin(BOB);
+    bankSays(BOB, GWEN_Gui_PasswordStatus_Ok);
+    GwenGui::finishCommand();
+    GwenGui::forgetPinOf(QByteArray(ALICE));
+    pins = GwenGui::rememberedPins();
+    Check::that("Forgetting one bank access's PIN wipes it", !pins.contains(ALICE));
+    Check::that("and keeps the others", pins.contains(BOB));
+    GwenGui::forgetPinOf(QByteArray("PIN_pintan_nobody"));
+    Check::that("forgetting one that is not kept changes nothing", GwenGui::rememberedPins() == pins);
+    Check::that("the next command asks for the forgotten one again", !remembered(ALICE));
+    GwenGui::finishCommand();
+    GwenGui::forgetPins();
 }
 
 void tanTests()

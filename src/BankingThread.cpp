@@ -128,6 +128,12 @@ void log(const QString &text)
 {
     DebugLog::write(DebugLog::App, text);
 }
+
+// AqBanking's token name for a PIN/TAN user's PIN (AH_User_MkPasswdName())
+QByteArray pinToken(const ZB_USER_INFO &user)
+{
+    return QByteArray("PIN_") + QByteArray(user.bankCode) + '_' + QByteArray(user.userId);
+}
 }
 
 BankingThread::BankingThread(const QString &dataDirectory, QObject *parent)
@@ -240,6 +246,13 @@ void BankingThread::forgetPins()
 {
     QMutexLocker locker(&mutex);
     forgetPinsRequested = true;
+    condition.wakeAll();
+}
+
+void BankingThread::forgetPin(uint bankAccessId)
+{
+    QMutexLocker locker(&mutex);
+    forgetPinRequests.insert(bankAccessId);
     condition.wakeAll();
 }
 
@@ -397,9 +410,11 @@ void BankingThread::run()
         Command command;
         bool haveCommand = false;
         bool forget = false;
+        bool forgetAll = false;
+        QSet<uint> forgetAccesses;
         {
             QMutexLocker locker(&mutex);
-            if (commands.isEmpty() && !stopRequested && !forgetPinsRequested) {
+            if (commands.isEmpty() && !stopRequested && !forgetPinsRequested && forgetPinRequests.isEmpty()) {
                 // Remembered PINs are wiped when their time is up, not merely
                 // left unused. The wait does not count time the device spends
                 // suspended, so it wakes at least every 15 seconds while there
@@ -415,16 +430,27 @@ void BankingThread::run()
             if (stopRequested) {
                 break;
             }
-            forget = forgetPinsRequested;
+            forget = forgetPinsRequested || !forgetPinRequests.isEmpty();
+            forgetAll = forgetPinsRequested;
             forgetPinsRequested = false;
+            forgetAccesses = forgetPinRequests;
+            forgetPinRequests.clear();
             if (!commands.isEmpty()) {
                 command = commands.dequeue();
                 cancelRequested = false;
                 haveCommand = true;
             }
         }
-        if (forget) {
+        if (forgetAll) {
             GwenGui::forgetPins();
+        } else if (!forgetAccesses.isEmpty() && banking) {
+            ZB_USER_INFO users[MAX_USERS];
+            const int userCount = ZB_ListUsers(banking, users, MAX_USERS);
+            for (int i = 0; i < userCount; i++) {
+                if (forgetAccesses.contains(users[i].uid)) {
+                    GwenGui::forgetPinOf(pinToken(users[i]));
+                }
+            }
         }
         if (!haveCommand) {
             GwenGui::forgetExpiredPins();
@@ -1078,13 +1104,11 @@ void BankingThread::publishPins(bool force)
     const QMap<QByteArray, qint64> remembered = GwenGui::rememberedPins();
     QVariantMap deadlines;
     if (!remembered.isEmpty() && banking) {
-        // AqBanking's token name for a PIN/TAN user's PIN (AH_User_MkPasswdName())
         ZB_USER_INFO users[MAX_USERS];
         const int userCount = ZB_ListUsers(banking, users, MAX_USERS);
         const qint64 now = QDateTime::currentMSecsSinceEpoch();
         for (int i = 0; i < userCount; i++) {
-            const QByteArray token = QByteArray("PIN_") + QByteArray(users[i].bankCode) + '_' + QByteArray(users[i].userId);
-            const auto pin = remembered.constFind(token);
+            const auto pin = remembered.constFind(pinToken(users[i]));
             if (pin != remembered.constEnd()) {
                 deadlines.insert(QString::number(users[i].uid), static_cast<double>(now + pin.value()));
             }
