@@ -109,7 +109,7 @@ Dialog {
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryHighlightColor
-                text: qsTr("Once the bank accepts it, the PIN is remembered for 5 minutes after your last action with this bank access, as long as the app runs.")
+                text: qsTr("Once the bank accepts the PIN, you stay logged in to this bank access for 5 minutes after your last action with it, as long as the app runs.")
             }
 
             TextField {

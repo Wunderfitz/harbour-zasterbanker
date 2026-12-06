@@ -647,8 +647,8 @@
     </message>
     <message>
         <location filename="../qml/pages/OverviewPage.qml" line="105"/>
-        <source>Forget PINs now</source>
-        <translation>PINs jetzt vergessen</translation>
+        <source>Log out</source>
+        <translation>Abmelden</translation>
     </message>
     <message>
         <location filename="../qml/pages/OverviewPage.qml" line="157"/>
@@ -657,8 +657,8 @@
     </message>
     <message>
         <location filename="../qml/pages/OverviewPage.qml" line="201"/>
-        <source>PIN remembered %1</source>
-        <translation>PIN gemerkt %1</translation>
+        <source>Logged in, %1 left</source>
+        <translation>Angemeldet, noch %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/OverviewPage.qml" line="220"/>
@@ -716,8 +716,8 @@
     </message>
     <message>
         <location filename="../qml/pages/PinDialog.qml" line="112"/>
-        <source>Once the bank accepts it, the PIN is remembered for 5 minutes after your last action with this bank access, as long as the app runs.</source>
-        <translation>Sobald die Bank sie akzeptiert hat, merkt sich die App die PIN für 5 Minuten nach Ihrer letzten Aktion mit diesem Bankzugang, solange sie läuft.</translation>
+        <source>Once the bank accepts the PIN, you stay logged in to this bank access for 5 minutes after your last action with it, as long as the app runs.</source>
+        <translation>Sobald die Bank die PIN akzeptiert hat, bleiben Sie bei diesem Bankzugang noch 5 Minuten nach Ihrer letzten Aktion angemeldet, solange die App läuft.</translation>
     </message>
 </context>
 <context>

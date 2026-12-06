@@ -42,9 +42,10 @@ new package name, not an update of the old one. There is nothing to migrate.
 - **TANs.** photoTAN and QR-TAN show their coloured code right in the dialog, ready
   for your reading device or app; otherwise the dialog shows the bank's challenge and
   takes the TAN you type.
-- **The PIN is remembered for 5 minutes**, per bank access and in memory only, once
-  the bank has accepted it - so a refresh right after opening the transactions does
-  not ask again. The PIN dialog says so.
+- **You stay logged in for 5 minutes**, per bank access, once the bank has accepted
+  the PIN - so a refresh right after opening the transactions does not ask again.
+  The PIN is kept in memory only. The overview shows how long each login lasts, and
+  "Log out" in its pull-down menu ends them all at once.
 - **Cover.** The banks with their totals, and a cover action to refresh them.
 - **Remove a bank access**, from the context menu of its name, after a countdown that a
   tap undoes; **"Delete all data"** in the pull-down menu removes everything,

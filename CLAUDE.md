@@ -651,8 +651,13 @@ the transactions page, which a depot has no use for.
   - It is wiped at once when the bank rejects it, when a bank access is
     removed or all data is reset (all PINs), and when the app ends.
   - The PIN dialog says so.
+  - **The UI calls a kept PIN being logged in** (project owner, 2026-12-06:
+    "PIN remembered" and "Forget PINs now" confused users). The countdown
+    reads "Logged in, 4:07 left", the menu entry "Log out", and the PIN
+    dialog says the user stays logged in for 5 minutes after the last
+    action. Only the wording changed; in the code it is still the PIN.
   - **The overview shows how long each PIN is still kept** (added 2026-11-15
-    on a tester's request): "PIN remembered 4:07" below the bank's name,
+    on a tester's request): "Logged in, 4:07 left" below the bank's name,
     right-aligned and in the secondary colour so as not to draw the eye
     (project owner, 2026-11-15), counting down. The bank's name is a label
     styled like a `SectionHeader` (whose padding above put name and countdown
@@ -665,7 +670,7 @@ the transactions page, which a depot has no use for.
     the times they are wiped at to QML (`Banking::pinDeadlines`), which counts
     down by itself, once a second while the page is in front. Nothing about the
     PINs themselves leaves `GwenGui`.
-  - **"Forget PINs now"** in the overview's pull-down menu, while a PIN is
+  - **"Log out"** in the overview's pull-down menu, while a PIN is
     kept, wipes them all at once (`Banking::forgetPins()`); the banking thread
     does it between commands, as it owns them.
 - **PIN, TAN and the TAN medium's name reach AqBanking in ISO 8859-1** (found

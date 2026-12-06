@@ -102,7 +102,7 @@ Page {
             }
             // Whoever picks up the phone next gets no action without the PIN.
             MenuItem {
-                text: qsTr("Forget PINs now")
+                text: qsTr("Log out")
                 visible: overviewPage.ready && overviewPage.pinsRemembered
                 onClicked: banking.forgetPins()
             }
@@ -198,7 +198,7 @@ Page {
                         horizontalAlignment: Text.AlignRight
                         font.pixelSize: Theme.fontSizeExtraSmall
                         color: bankHeader.highlighted ? Theme.secondaryHighlightColor : Theme.secondaryColor
-                        text: qsTr("PIN remembered %1").arg(Format.countdown(timeLeft))
+                        text: qsTr("Logged in, %1 left").arg(Format.countdown(timeLeft))
                     }
                 }
             }
