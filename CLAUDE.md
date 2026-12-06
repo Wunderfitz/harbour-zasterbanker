@@ -432,6 +432,13 @@ code to type into his chipTAN generator where he expected a QR code.
 
 ### Overview page
 
+- **The pull-down menu offers "Add bank access" only while there is none**
+  (project owner, 2026-12-06: once logged in, the menu had too many entries).
+  Further bank accesses are added in the settings (`SettingsPage`, section
+  "Bank accesses"); setup returns to the overview from there as well, as
+  `SetupPage` pops to it by its `objectName`. With no bank access, the
+  overview's hint ("Pull down to add your bank") still leads to the entry.
+
 - **A bank access without accounts is shown** (2026-11-11, see
   [Setting up a bank access](#setting-up-a-bank-access)): `publishAccounts()`
   lists it as an entry of its own (`accountId` 0, role `noAccounts`), which

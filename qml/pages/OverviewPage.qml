@@ -106,9 +106,11 @@ Page {
                 visible: overviewPage.ready && overviewPage.pinsRemembered
                 onClicked: banking.forgetPins()
             }
+            // Only for the first: further ones are added in the settings, which
+            // keeps this menu short once there is a bank access.
             MenuItem {
                 text: qsTr("Add bank access")
-                visible: overviewPage.ready
+                visible: overviewPage.ready && accountList.count === 0
                 enabled: !banking.busy
                 onClicked: pageStack.push(Qt.resolvedUrl("InstituteSearchPage.qml"))
             }

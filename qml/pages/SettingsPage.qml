@@ -19,8 +19,10 @@
 
 import QtQuick 2.2
 import Sailfish.Silica 1.0
+import de.ygriega.zasterbanker 1.0
 
-// So far only debug logging, for problem reports. The setting is kept, the log
+// Adding a bank access (the overview's pull-down menu offers it only for the
+// first), and debug logging, for problem reports. The setting is kept, the log
 // never is: it lives in memory until the app ends or the switch goes off.
 Page {
     id: settingsPage
@@ -38,6 +40,21 @@ Page {
 
             PageHeader {
                 title: qsTr("Settings")
+            }
+
+            SectionHeader {
+                text: qsTr("Bank accesses")
+            }
+
+            Button {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: qsTr("Add bank access")
+                enabled: banking.state === Banking.Ready && !banking.busy
+                onClicked: pageStack.push(Qt.resolvedUrl("InstituteSearchPage.qml"))
+            }
+
+            SectionHeader {
+                text: qsTr("Debug log")
             }
 
             TextSwitch {

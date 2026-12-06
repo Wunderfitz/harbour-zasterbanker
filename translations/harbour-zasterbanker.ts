@@ -615,28 +615,28 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="110"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="112"/>
         <source>Add bank access</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="116"/>
-        <location filename="../qml/pages/OverviewPage.qml" line="144"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="118"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="146"/>
         <source>Refresh balances</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="168"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="170"/>
         <source>Remove this bank access</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="172"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="174"/>
         <source>Removing %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="152"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="154"/>
         <source>Update accounts and bank data</source>
         <translation type="unfinished"></translation>
     </message>
@@ -647,62 +647,62 @@
     </message>
     <message>
         <location filename="../qml/pages/OverviewPage.qml" line="105"/>
-        <location filename="../qml/pages/OverviewPage.qml" line="163"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="165"/>
         <source>Log out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="157"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="159"/>
         <source>Change TAN method</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="207"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="209"/>
         <source>Logged in, %1 left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="226"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="228"/>
         <source>No accounts. Press and hold the bank&apos;s name to update the accounts or to remove the bank access.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="272"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="274"/>
         <source>Account %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="323"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="325"/>
         <source>No bank access yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="324"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="326"/>
         <source>Pull down to add your bank</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="329"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="331"/>
         <source>Stored data unreadable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="329"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="331"/>
         <source>Banking unavailable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="331"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="333"/>
         <source>Pull down to delete all data and start afresh.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="332"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="334"/>
         <source>Pull down to try again, or to delete all data and start afresh.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/OverviewPage.qml" line="354"/>
+        <location filename="../qml/pages/OverviewPage.qml" line="356"/>
         <source>Unlocking your data...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -724,22 +724,37 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="40"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="42"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="44"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="46"/>
+        <source>Bank accesses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="51"/>
+        <source>Add bank access</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="57"/>
+        <source>Debug log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="61"/>
         <source>Debug logging</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="45"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="62"/>
         <source>Records every message exchanged with your bank and what the app does, to help find problems with a bank. Names, account numbers, IBANs, balances, transactions, PIN and TAN are masked. The log is kept in memory only and deleted when the app is closed or this is switched off.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="55"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="72"/>
         <source>Show debug log</source>
         <translation type="unfinished"></translation>
     </message>

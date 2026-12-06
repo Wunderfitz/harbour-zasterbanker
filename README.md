@@ -25,7 +25,8 @@ new package name, not an update of the old one. There is nothing to migrate.
 - **Set up a bank access.** Enter the login of your online banking and the PIN once.
   The app checks the bank's server, does the initial handshake, lets you choose the
   TAN method if the bank offers several, fetches the account list and the balances.
-  If any step fails, nothing is left behind.
+  If any step fails, nothing is left behind. The first bank access is added from the
+  overview's pull-down menu, any further one in the settings.
 - **Accounts and balances.** The overview lists the accounts by bank access, each with
   its balance and the date the bank gave it, and a total per bank - one line per
   currency, and a note when the bank did not send a balance for every account. The
