@@ -1037,6 +1037,28 @@ checked on every push.
   `FINTS_DATABASE_ACCESS_TOKEN`, a fine-grained read-only token for
   `Wunderfitz/fints-institutes`, fetches the bank list; the checkout keeps no
   credentials and is removed before the build engine starts.
+- **Harpoon** (decided 2026-12-06 by the project owner, for the first release):
+  [Harpoon](https://github.com/JuhaniLehtimaeki/Harpoon) installs and updates
+  Sailfish OS apps from their GitHub releases. What it needs was there already:
+  the RPMs attached to the release, standard file names with the target as
+  `sfosX.Y` (it takes the newest tag not newer than the phone, so 5.0 gets the
+  4.6 build), the tag as the package's version, pre-releases marked, the
+  changelog as notes (it shows them as Markdown). Added for it:
+  - **A signed build provenance attestation per release RPM**
+    (`actions/attest@v4` in the release job, with `id-token` and
+    `attestations` write there only). Harpoon can refuse packages without one;
+    its signer is `build.yml` at `refs/tags/<tag>`. In the release job, not the
+    build job, as Harpoon's own workflow does: the build job holds the secrets
+    and runs the build engine, and gets no OIDC token. Attestations need the
+    repository to be public, which it is.
+  - **A QR code in the README** (`images/add-to-harpoon.png`, not packaged),
+    holding just the repository's address, which Harpoon recognises by host.
+    Made with libqrencode as `qrencode -s 8 -m 2` would, and checked by
+    decoding it with zbar.
+  - Known limit: Harpoon compares the installed package's version with the
+    tag and ignores the release field, so a test build `0.5.0-0.<date>` counts
+    as release 0.5.0 already installed. Testers install that release once by
+    hand (the README says so); later releases are offered.
 
 ### Development device
 
@@ -1352,6 +1374,7 @@ testing phase for brave users, with a testing and development group on Telegram
 as a GitHub release once it has proven to work with banks across several
 backends; so far Atruvia banks, the DKB, Sparkassen, Deutsche Bank,
 Postbank, comdirect, ING and Consorsbank have been tried (2026-11-15).
+GitHub releases are made for [Harpoon](#continuous-integration) as well.
 
 Iterations are decided one at a time by the project owner. Known so far:
 

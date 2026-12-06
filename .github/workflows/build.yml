@@ -7,6 +7,10 @@
 # Four packages: Sailfish OS 4.6 for aarch64 and armv7hl, 5.1 for aarch64 and
 # i486 (the 5.1 validator rejects binaries built against 4.6, see CLAUDE.md).
 #
+# A release's RPMs carry a signed build provenance attestation, which Harpoon
+# (github.com/JuhaniLehtimaeki/Harpoon) can check before it installs one: the
+# signature names this workflow and the tag it ran for.
+#
 # The seven third-party libraries take about half an hour per architecture to
 # build, so they are built once and kept in GitHub's Actions cache, keyed by
 # everything that decides the result. A run finding them missing builds them
@@ -366,7 +370,9 @@ jobs:
     needs: [version, build]
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write      # create the release
+      id-token: write      # sign the build provenance attestation
+      attestations: write  # store it, where Harpoon and "gh attestation verify" find it
 
     steps:
       - uses: actions/checkout@v7
@@ -377,6 +383,14 @@ jobs:
           pattern: harbour-zasterbanker-*
           path: RPMS
           merge-multiple: true
+
+      # SLSA build provenance for each RPM, signed through Sigstore with this
+      # workflow's identity (build.yml at the tag). A run made again attests
+      # the RPMs it builds, which replace the earlier ones.
+      - name: Attest the RPMs' provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: RPMS/*.rpm
 
       # The notes are the changelog's latest entry, if it is this version's;
       # a run made again replaces the RPMs of a release already there.

@@ -24,8 +24,9 @@ new package name, not an update of the old one. There is nothing to migrate.
   look up or type in yourself.
 - **Set up a bank access.** Enter the login of your online banking and the PIN once.
   The app checks the bank's server, does the initial handshake, lets you choose the
-  TAN method if the bank offers several, fetches the account list and the balances.
-  If any step fails, nothing is left behind. The first bank access is added from the
+  TAN method if the bank offers several, asks for the name of your TAN device where
+  the bank requires one (BestSign, for instance), fetches the account list and the
+  balances. If any step fails, nothing is left behind. The first bank access is added from the
   overview's pull-down menu, any further one in the settings.
 - **Accounts and balances.** The overview lists the accounts by bank access, each with
   its balance and the date the bank gave it, and a total per bank - one line per
@@ -34,15 +35,21 @@ new package name, not an update of the old one. There is nothing to migrate.
 - **Refresh.** All bank accesses from the pull-down menu or the cover, or a single one
   from the context menu of its name (long press), which contacts only that bank and
   asks only for its PIN.
+- **Keep a bank access up to date**, from the context menu of its name: update the
+  accounts and the bank's data - accounts the bank no longer lists are offered for
+  removal - or change the TAN method and the TAN device's name.
 - **Transactions.** Tap an account to see its transactions of the last 90 days,
   pending ones first. Tap a transaction for its full purpose, the IBAN of the other
   side and the kind of transaction; long press to copy it to the clipboard as plain
   text.
 - **Depots.** Tap a depot to see what it holds: units, price and date, value per
   position and a total per currency.
-- **TANs.** photoTAN and QR-TAN show their coloured code right in the dialog, ready
-  for your reading device or app; otherwise the dialog shows the bank's challenge and
-  takes the TAN you type.
+- **TANs.** photoTAN, QR-TAN and chipTAN QR show their code right in the dialog, ready
+  for your reading device or app; chipTAN optical shows the flicker code, with its size
+  and speed adjustable. For approval in your banking app (pushTAN 2.0, SecureGo plus
+  and the like), the app asks you to confirm there. Otherwise the dialog shows the
+  bank's challenge and takes the TAN you type, with the digit keyboard where the bank
+  says its TANs are numeric.
 - **You stay logged in for 5 minutes**, per bank access, once the bank has accepted
   the PIN - so a refresh right after opening the transactions does not ask again.
   The PIN is kept in memory only. The overview shows how long each login lasts, and
@@ -68,16 +75,22 @@ been tried:
 |---|---|---|
 | **Volksbank** (Atruvia data centre) | smartTAN photo | The development bank. Setup, balances, transactions, a depot of shares, a photoTAN during a balance fetch, the remembered PIN. |
 | **GLS Gemeinschaftsbank** (Atruvia data centre) | not recorded | Setting up the bank access, with its accounts and balances. |
-| **EthikBank** (Atruvia data centre) | not recorded | Reported by testers: the current features work. |
-| **DKB** (Deutsche Kreditbank, own server) | not recorded | Reported by testers: the current features work. |
-| **Sparkasse** (Finanz Informatik) | not recorded | Reported by a tester: setup went through, but no account was shown. The next version asks the bank for the accounts in a second way, and otherwise shows what the bank said. |
-| **comdirect** (own server) | not recorded | Reported by a tester: setup and balances work. Transactions did not show up: the bank rejected the account in the request, which the next version changes. |
-| **Deutsche Bank**, **Postbank** | BestSign | Reported by testers: works once the name of the BestSign device is entered at setup. Transactions of a Postbank credit card failed, which the next version fixes. |
+| **EthikBank** (Atruvia data centre) | not recorded | Reported by testers: the features work. |
+| **Sparkassen** (Finanz Informatik) | not recorded | Reported by several testers: everything works, also for one whose accounts had not shown up at first. chipTAN QR came as a start code to type into the generator; fixed since, not confirmed yet. |
+| **DKB** (Deutsche Kreditbank, own server) | not recorded | Reported by testers: every feature works. |
+| **ING** (own server) | not recorded | Reported by testers: every feature works. |
+| **comdirect** (own server) | mobileTAN | Reported by a tester: setup, balances and transactions work, after two fixes to AqBanking: the bank rejected the account in the request for transactions, and then the amounts were missing. |
+| **Consorsbank** (own server) | not recorded | Reported by a tester: accounts work. A depot shows neither its value nor its holdings; not solved yet. |
+| **Deutsche Bank**, **Postbank** | BestSign | Reported by testers: works once the name of the BestSign device is entered at setup. Transactions of a Postbank credit card work as well. |
 
-Three are cooperative banks run by the same data centre, Atruvia; the DKB, comdirect,
-Deutsche Bank and Postbank run FinTS servers of their own, and the Sparkassen share the
-Finanz Informatik's. Other private banks and other data centres have not been tried yet,
-and photoTAN and BestSign are the only TAN methods known to have been used. A report on how the app fares with your bank is welcome, in the
+Three are cooperative banks run by the same data centre, Atruvia, and the Sparkassen
+share the Finanz Informatik's servers; the DKB, ING, comdirect, Consorsbank, Deutsche
+Bank and Postbank run FinTS servers of their own. Other data centres and private banks
+have not been tried yet. photoTAN, BestSign and mobileTAN are the TAN methods known to
+have been used; chipTAN optical and QR and approval in the banking app are in, but no
+one has reported on them with a real bank yet. A PIN with umlauts and special
+characters has been confirmed to work. A report on how the app fares with your bank is
+welcome, in the
 [Telegram group](https://t.me/+K3rZ4wtYd7NjMWMy) or as described in
 [Reporting a problem](#reporting-a-problem).
 
@@ -87,7 +100,8 @@ and photoTAN and BestSign are the only TAN methods known to have been used. A re
 from the Jolla Store, [OpenRepos](https://openrepos.net/) and as a
 [GitHub release](https://github.com/Wunderfitz/harbour-zasterbanker/releases) once it
 has proven to work with banks across several data centres - so far it has been tried
-with banks of Atruvia and with the DKB (see [Banks](#banks)). Until then, the RPMs for testing are
+with the Atruvia banks, the Sparkassen and six banks with servers of their own (see
+[Banks](#banks)). Until then, the RPMs for testing are
 shared in the [testing and development group on Telegram](https://t.me/+K3rZ4wtYd7NjMWMy):
 join it if you would like to try the app with your bank, or help with its development.
 Install the RPM with `pkcon install-local` or the file manager, after allowing
@@ -99,6 +113,34 @@ check`) without any exception. Pick the package that matches your phone:
 - **Sailfish OS 5.1 and newer:** the 5.1 build for aarch64 or i486. Harbour's 5.1
   tooling rejects binaries built against 4.6, so these are built separately.
 - **Sailfish OS 4.6 and 5.0:** the 4.6 build for aarch64 or armv7hl.
+
+### With Harpoon
+
+Once the first release is out on GitHub, [Harpoon](https://github.com/JuhaniLehtimaeki/Harpoon)
+(for Sailfish OS 5.0 and newer) can install Zaster Banker and keep it up to date: it
+picks the right package of those above for your phone and Sailfish OS version, shows
+what is new and tells you when a new version is out. In Harpoon, pull down, choose
+**Add app** and scan this code, or add `https://github.com/Wunderfitz/harbour-zasterbanker`:
+
+[![Add to Harpoon: https://github.com/Wunderfitz/harbour-zasterbanker](images/add-to-harpoon.png)](https://github.com/JuhaniLehtimaeki/Harpoon)
+
+Every release package is signed by this repository's release workflow (a GitHub build
+provenance attestation). For Harpoon's strictest check, set the app's **Check build
+provenance** to "Refuse unless verified", the workflow to `build.yml` and the refs to
+`refs/tags/.*`. Without Harpoon, `gh attestation verify <rpm> --repo
+Wunderfitz/harbour-zasterbanker` checks a package.
+
+Test builds and nightlies are not releases, so Harpoon does not offer them; a pre-release
+(a tag such as `0.6.0-rc.1`) is marked as one, and Harpoon offers it only to those who
+opt in. A test build counts as the version it precedes: with the test build
+`0.5.0-0.<date>` installed, Harpoon takes the release 0.5.0 as installed already, so
+install that release's package once by hand; Harpoon offers every later one.
+
+Get updates from one place only: if you install Zaster Banker from the Jolla Store or
+OpenRepos later, stop tracking it in Harpoon, so that two sources do not replace each
+other's package.
+
+### Permissions
 
 It asks for two Sailjail permissions as it starts for the first time:
 
@@ -112,6 +154,13 @@ It asks for two Sailjail permissions as it starts for the first time:
   says so and does not start banking. If the key is gone while encrypted data exists,
   the data cannot be read anymore; the app tells you and offers "Delete all data" as
   the way out. It never silently replaces a key.
+- **After every restart of the phone, Sailfish OS asks once** whether Zaster Banker may
+  read its key, with your security code if you have one. Until you confirm, banking is
+  unavailable; if you cancelled, "Try again" in the pull-down menu asks again, and your
+  data is kept.
+- **PINs and TANs may contain umlauts and "ß"**, as FinTS sends them in ISO 8859-1.
+  Characters it cannot carry, such as "€", are refused with a message rather than sent
+  as something else.
 - **Transactions go back 90 days.** Under PSD2, banks generally need no TAN up to that
   age, and most ask for one or refuse anything older.
 - **Transactions and holdings are fetched once per account while the app runs.**
@@ -142,9 +191,12 @@ of its own, no analytics and no crash reporting.
   can open, unlocked together with your device lock. It never touches the file system.
 - **Your PIN is never stored.** It is kept in the app's memory for 5 minutes after your
   last action with that bank access, and only once the bank has accepted it. It is
-  wiped when the time is up, when the bank rejects it, when you remove the bank access
-  or delete all data, and when the app ends.
+  wiped when the time is up, when you log out, when the bank rejects it, when you
+  remove the bank access or delete all data, and when the app ends.
 - **Transactions and holdings are kept in memory only** and are gone when the app ends.
+- **The app's own settings** - the flicker code's size and speed, whether debug logging
+  is on - are a plain file, `~/.config/de.ygriega/zasterbanker/settings.conf`, with
+  nothing about your banking in it.
 - **Nothing of the conversation with your bank reaches the disk or the system log.**
   AqBanking's message and job logs are compiled out, and release builds log nothing of
   AqBanking or Gwenhywfar at all.
@@ -198,7 +250,9 @@ AqBanking is synchronous and not thread-safe. So **one thread owns it**:
 `BankingThread`, a `QThread` with `run()` overridden. It is the only thread that ever
 calls Gwenhywfar or AqBanking - from `GWEN_Init()` to `GWEN_Fini()` - and it works off
 a queue of commands one at a time: initialise, add a bank access, fetch balances (all
-or one bank access), fetch transactions, fetch holdings, remove a bank access, reset.
+or one bank access), fetch transactions, fetch holdings, update a bank access, change
+its TAN method, remove a bank access, reset. Between commands it wipes the PINs whose
+time is up or that the user logged out of.
 Results go back to the UI thread through queued signals. A FinTS dialog can take many
 seconds and wait for a TAN for minutes; the UI never waits with it.
 
@@ -269,20 +323,21 @@ layer. `GwenGui` implements its callbacks:
 
 | Callback | Used for | What the app does |
 |---|---|---|
-| `getPassword` | PIN; TAN with the bank's challenge, and for photoTAN/QR-TAN the image in its parameters | Reuses a remembered PIN, or asks the user |
+| `getPassword` | PIN; TAN with the bank's challenge: the image for photoTAN and QR, the code for chipTAN optical | Reuses a remembered PIN, or asks the user; turns PIN and TAN into ISO 8859-1 |
 | `setPasswordStatus` | AqBanking reports whether the bank accepted or rejected the PIN | Keeps an accepted PIN for 5 minutes, wipes a rejected one |
-| `messageBox` | Questions and notices, decoupled approval in the banking app | Shows the message with its buttons |
+| `messageBox` | Questions and notices, decoupled approval in the banking app | Shows the message with its buttons; words the request to confirm in the banking app itself |
 | `inputBox` | Other text AqBanking needs | Asks the user |
 | `checkCert` | The server certificate, already verified by Gwenhywfar | Accepts it only if verification found nothing at all |
 | `progressLog`, `showBox`, `progressStart` | AqBanking's status texts and errors, the bank's messages among them | Shows them as progress; keeps the last error for the result |
 | `progressAdvance` | Called regularly during the dialog | Returns "aborted" if the user cancelled |
-| `logHook` | Gwenhywfar's and AqBanking's log | Debug builds only, nothing in release builds |
+| `logHook` | Gwenhywfar's and AqBanking's log | Into the debug log, masked, while it is on; otherwise errors in debug builds only |
 
 A callback that needs the user calls `BankingThread::requestInteraction()`. That emits
 `interactionRequested` to the UI thread - with a TAN image already decoded on the
 banking thread and handed to QML through `TanImageProvider` - and then **waits on a
 condition variable**, inside AqBanking's call stack, until the QML dialog answers with
-`banking.respond()`, the user cancels, or the app shuts down. The callback then returns
+`banking.respond()`, the user cancels, or the app shuts down. A chipTAN flicker code's
+frames are worked out on the banking thread as well; QML only switches between them. The callback then returns
 the answer to AqBanking, which carries on with the dialog where it stopped. A cancel
 returns `GWEN_ERROR_USER_ABORTED`, and AqBanking gives up the job. PIN and TAN are
 copied into AqBanking's buffer and wiped from the app's own.
@@ -317,7 +372,7 @@ get wrong silently:
 AqBanking's public API has no way to create a FinTS user; that is only offered by the
 "control" commands of its `aqhbci-tool4`, which print to the terminal. `AqHbciShim.c`
 does what those commands do - `adduser`, `getsysid`, `getaccounts`, `listitanmodes`,
-`setitanmode`, `deluser` - line by line after them, but returns structured results. It
+`setitanmode`, `settanmediumid`, `delaccount`, `deluser` - line by line after them, but returns structured results. It
 uses aqhbci's internal headers from AqBanking's source tree, which works because
 AqBanking is linked statically, and which means the shim has to be compared with the
 control commands whenever AqBanking is upgraded.
@@ -329,7 +384,10 @@ Setting up is one command on the banking thread, so the PIN is entered once:
 2. **The handshake**: fetch and check the server's certificate, then the system ID. In
    its answer the bank reports which TAN methods it allows this user.
 3. **The TAN method**: chosen by the user if there is more than one, set without asking
-   if there is one, and none at all if the bank needs no two-step TAN.
+   if there is one, and none at all if the bank needs no two-step TAN. With it, the app
+   sets how AqBanking shows the challenge - text, image or flicker code - which
+   AqBanking would take for text for every chipTAN variant. If the bank requires the
+   name of the TAN device for that method, the user is asked for it.
 4. **The accounts**: the account list, which AqBanking adds to its store. The app asks
    for the whole list, whatever version of it AqBanking has, and if it holds no
    account, for the accounts' SEPA details, from which AqBanking adds them as well. A
@@ -369,14 +427,21 @@ backends only. Gwenhywfar and AqBanking are built with translations (glibc's get
 compiled from their German catalogues by `tools/po2mo.py`, as the build engine has no
 `msgfmt`.
 
-Five patches in `3rdparty/patches/` are applied on top:
+Seven patches in `3rdparty/patches/` are applied on top:
 
 - **AqBanking: the account in CAMT requests.** The CAMT request for transactions named
   the account by its national account number and bank code as well as IBAN and BIC,
   which comdirect rejected. Like AqBanking's other requests, it now adds the national
   part only where the bank allows it, or for an account without IBAN.
+- **AqBanking: amounts in CAMT 052.001.08.** The import took a transaction's amount
+  only from its details, which the standard leaves optional and comdirect leaves out,
+  so every amount was missing. It now reads the entry's, as the other CAMT profiles do.
 - **AqBanking: no logs on disk.** AqBanking logs every FinTS message and every job to
-  plain files in its data folder. Both are compiled out.
+  plain files in its data folder. Both are compiled out; instead, each message is
+  handed to the app, for the debug log while it is on.
+- **AqBanking: no other application's configuration.** At start, AqBanking looked for
+  an older AqBanking configuration in the home folder to copy over, in plain text. It
+  no longer does.
 - **AqBanking: depot answers.** `hbci.xml` defines the depot statement (`HIWPD`)
   version 6 twice, and a version 6 answer was decoded as the wrong one, so fetching a
   depot failed. It now reads both.
@@ -439,19 +504,24 @@ python3 -m unittest discover -s tests/host -v
 ```
 
 The others link the app's own code with AqBanking, Gwenhywfar and Qt as the app has
-them: the encrypted store, the PIN memory and the filter on the bank's texts, sample
-statements in MT940, MT942, CAMT and MT535 read by AqBanking's real importers, the
-models and the bank search. They run in the build engine, from the i486 build
-directory, once the libraries are built for it:
+them: the encrypted store, the PIN memory, PIN and TAN encoding and the filter on the
+bank's texts, TAN images and flicker codes, sample statements in MT940, MT942, CAMT and
+MT535 read by AqBanking's real importers, the TAN methods and the jobs AqBanking would
+send for made-up bank parameters, the models, the bank search and the masking of the
+debug log. They run in the build engine, once the libraries are built for the
+architecture - for each one the app ships for, as `char` is unsigned on ARM and
+armv7hl is 32-bit:
 
 ```sh
 cd ../build-harbour-zasterbanker-4.6.0.13-i486
 sfdk -c target=SailfishOS-4.6.0.13-i486 build-shell ../harbour-zasterbanker/tests/run-engine-tests.sh
+# likewise aarch64 and armv7hl, each from its own build directory
 ```
 
 Every push to master runs all of them on GitHub, builds the four packages, and checks
-each with Harbour's validation; a tag on master makes a release. The libraries are
-built there once and kept in GitHub's cache.
+each with Harbour's validation; a tag on master makes a release, its packages signed
+with a build provenance attestation (see [With Harpoon](#with-harpoon)). The libraries
+are built there once and kept in GitHub's cache.
 
 [CLAUDE.md](CLAUDE.md) has every design decision with the reason behind it, the build
 engine's quirks, how to run the app in the emulator, and what has been verified where.
@@ -467,7 +537,7 @@ qml/                       the pages, the dialogs, the cover and the components
                            builds and installs of the libraries (git-ignored)
 tools/                     import-banklist.py (bank list), po2mo.py (translations)
 db/                        fints_institutes.db, generated (git-ignored)
-images/                    the cover artwork
+images/                    the cover artwork, the QR code for Harpoon
 icons/                     the launcher icon
 translations/              the German catalogue
 tests/                     host/ (the tools), engine/ (the rest, in the build engine),
@@ -479,13 +549,12 @@ CLAUDE.md                  how the app is put together and why
 
 ## Not there yet
 
-- **More TAN methods.** chipTAN optical (the flicker code) is not shown yet, nor
-  chipTAN USB. Methods where you type a TAN from another device or app (pushTAN,
-  SMS) use the same dialog as photoTAN, and decoupled approval in the banking app comes
-  as a message AqBanking asks the app to show - both should work, but neither has been
-  tried with a real bank.
+- **chipTAN USB.** AqBanking would need a card reader driver as a loadable plugin, and
+  Harbour does not let apps reach USB. Where a bank offers it, the app shows the start
+  code to type into the generator instead.
 - **Transfers**, standing orders and everything else that sends money.
-- **Bond values** in depots (see [Good to know](#good-to-know)).
+- **Bond values** in depots (see [Good to know](#good-to-know)), and the depots of
+  the Consorsbank (see [Banks](#banks)).
 - **Beyond banking**: Zaster Banker is meant to grow into a personal finance app.
 
 ## Licence

@@ -1,14 +1,22 @@
-* Sun Nov 08 2026 Sebastian J. Wolf <sebastian@ygriega.de> 0.5.0-1
+* Sun Dec 06 2026 Sebastian J. Wolf <sebastian@ygriega.de> 0.5.0-1
 - Restart of Zaster Banker as a personal finance app, built on AqBanking
-- Bank selection with search as you type, setup of a FinTS PIN/TAN access
-- photoTAN and text TAN, choice of the TAN method
+- Bank selection with search as you type, setup of a FinTS PIN/TAN access;
+  the name of the TAN device is asked for where the bank requires it
+- TAN methods: photoTAN, QR-TAN and chipTAN QR with their code in the dialog,
+  chipTAN optical with an adjustable flicker code, approval in the banking
+  app, and TANs typed in, with the digit keyboard where the bank says they
+  are numeric
 - Accounts and their balances, with a total per bank and per currency; the
   cover shows the banks with their totals
 - The last known balances show at start, each with its date
 - Balances can be refreshed for all bank accesses or for one, from the
-  context menu of its name, which also removes a bank access
+  context menu of its name; from there, a bank access's accounts and bank
+  data can be updated, its TAN method changed and the bank access removed
 - Transactions of the last 90 days, opened by tapping an account; a
   transaction can be copied to the clipboard
 - Holdings of a depot, with their value and a total per currency
-- An accepted PIN is remembered in memory for 5 minutes per bank access
+- Once the bank has accepted the PIN, you stay logged in for 5 minutes per
+  bank access, shown on the overview; log out of one bank or all at once
 - Everything stored is encrypted, the key is kept in Sailfish Secrets
+- Debug log for problem reports, in memory only and with personal data
+  masked

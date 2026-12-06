@@ -105,7 +105,7 @@ Page {
             }
 
             AboutParagraph {
-                text: qsTr("Your PIN is never stored. Once the bank has accepted it, it is kept in the app's memory for 5 minutes after your last action with that bank access, and forgotten when the app ends. Transactions and holdings are kept in memory only.")
+                text: qsTr("Your PIN is never stored. Once the bank has accepted it, it is kept in the app's memory for 5 minutes after your last action with that bank access, and forgotten when you log out or the app ends. Transactions and holdings are kept in memory only.")
             }
 
             SectionHeader { text: qsTr("Credits") }

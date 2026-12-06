@@ -55,7 +55,7 @@
     </message>
     <message>
         <location filename="../qml/pages/AboutPage.qml" line="108"/>
-        <source>Your PIN is never stored. Once the bank has accepted it, it is kept in the app&apos;s memory for 5 minutes after your last action with that bank access, and forgotten when the app ends. Transactions and holdings are kept in memory only.</source>
+        <source>Your PIN is never stored. Once the bank has accepted it, it is kept in the app&apos;s memory for 5 minutes after your last action with that bank access, and forgotten when you log out or the app ends. Transactions and holdings are kept in memory only.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
