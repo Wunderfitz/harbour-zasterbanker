@@ -55,7 +55,7 @@ Page {
             Label {
                 anchors.horizontalCenter: parent.horizontalCenter
                 // Bump together with rpm/harbour-zasterbanker.spec.
-                text: qsTr("Zaster Banker %1").arg("0.5")
+                text: qsTr("Zaster Banker %1").arg("0.5.1")
                 font.pixelSize: Theme.fontSizeExtraLarge
             }
 

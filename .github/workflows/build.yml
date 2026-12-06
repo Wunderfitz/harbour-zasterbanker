@@ -343,7 +343,7 @@ jobs:
           OUTER
 
       # The same package name for 4.6 and 5.1 on aarch64, so the target goes
-      # into the file name: harbour-zasterbanker-0.5.0-1.sfos5.1.aarch64.rpm.
+      # into the file name: harbour-zasterbanker-0.5.1-1.sfos5.1.aarch64.rpm.
       - name: Name the RPMs after their target
         env:
           SFOS: ${{ matrix.sfos }}
@@ -408,6 +408,21 @@ jobs:
           else
               echo "Zaster Banker $tag." > notes.md
           fi
+          # Which of the four packages to take, for whoever downloads by hand.
+          cat >> notes.md <<'NOTES'
+
+          ## Installing
+
+          Pick the package for your Sailfish OS version (Settings, About product):
+
+          | Sailfish OS | Package |
+          |---|---|
+          | 5.1 or newer | `*.sfos5.1.aarch64.rpm`, or `*.sfos5.1.i486.rpm` on Intel tablets and the emulator |
+          | 4.6 or 5.0 | `*.sfos4.6.aarch64.rpm` |
+          | any, on a 32-bit phone (armv7hl) | `*.sfos4.6.armv7hl.rpm` |
+
+          Allow untrusted software in the Sailfish settings, then open the download or run `devel-su pkcon install-local harbour-zasterbanker-*.rpm`. [Harpoon](https://github.com/JuhaniLehtimaeki/Harpoon) picks the right package by itself and keeps the app up to date. Every package is signed with a GitHub build provenance attestation.
+          NOTES
           if gh release view "$tag" > /dev/null 2>&1; then
               gh release upload "$tag" RPMS/*.rpm --clobber
           else

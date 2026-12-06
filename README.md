@@ -96,23 +96,25 @@ welcome, in the
 
 ## Installing
 
-**Zaster Banker is in an early testing phase, for brave users.** It will be available
-from the Jolla Store, [OpenRepos](https://openrepos.net/) and as a
-[GitHub release](https://github.com/Wunderfitz/harbour-zasterbanker/releases) once it
-has proven to work with banks across several data centres - so far it has been tried
-with the Atruvia banks, the Sparkassen and six banks with servers of their own (see
-[Banks](#banks)). Until then, the RPMs for testing are
-shared in the [testing and development group on Telegram](https://t.me/+K3rZ4wtYd7NjMWMy):
-join it if you would like to try the app with your bank, or help with its development.
-Install the RPM with `pkcon install-local` or the file manager, after allowing
-untrusted software in the Sailfish settings.
+**The first release, 0.5.1, is out** as a
+[GitHub release](https://github.com/Wunderfitz/harbour-zasterbanker/releases/latest),
+after weeks of testing with the Atruvia banks, the Sparkassen and six banks with
+servers of their own (see [Banks](#banks)); the Jolla Store and
+[OpenRepos](https://openrepos.net/) are to follow. Download the package for your phone
+there and install it with `pkcon install-local` or the file manager, after allowing
+untrusted software in the Sailfish settings - or let [Harpoon](#with-harpoon) do it.
+Test builds of what comes next are shared in the
+[testing and development group on Telegram](https://t.me/+K3rZ4wtYd7NjMWMy): join it if
+you would like to try the app with your bank, or help with its development.
 
 Zaster Banker needs **Sailfish OS 4.6** or newer. It passes Harbour's validation (`sfdk
 check`) without any exception. Pick the package that matches your phone:
 
 - **Sailfish OS 5.1 and newer:** the 5.1 build for aarch64 or i486. Harbour's 5.1
   tooling rejects binaries built against 4.6, so these are built separately.
-- **Sailfish OS 4.6 and 5.0:** the 4.6 build for aarch64 or armv7hl.
+- **Sailfish OS 4.6 and 5.0:** the 4.6 build for aarch64.
+- **32-bit phones (armv7hl), any version:** the 4.6 build for armv7hl, the only one
+  there is for them.
 
 ### With Harpoon
 
@@ -132,9 +134,10 @@ Wunderfitz/harbour-zasterbanker` checks a package.
 
 Test builds and nightlies are not releases, so Harpoon does not offer them; a pre-release
 (a tag such as `0.6.0-rc.1`) is marked as one, and Harpoon offers it only to those who
-opt in. A test build counts as the version it precedes: with the test build
-`0.5.0-0.<date>` installed, Harpoon takes the release 0.5.0 as installed already, so
-install that release's package once by hand; Harpoon offers every later one.
+opt in. A test build counts as the version it precedes: with a test build
+`0.6.0-0.<date>` installed, Harpoon takes the release 0.6.0 as installed already, so
+install that release's package once by hand; Harpoon offers every later one. The test
+builds before the first release were 0.5.0, so Harpoon offers them 0.5.1 as an update.
 
 Get updates from one place only: if you install Zaster Banker from the Jolla Store or
 OpenRepos later, stop tracking it in Harpoon, so that two sources do not replace each

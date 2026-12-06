@@ -1,6 +1,6 @@
 Name:       harbour-zasterbanker
 Summary:    Personal finances for Sailfish OS
-Version:    0.5.0
+Version:    0.5.1
 Release:    1
 License:    GPLv3+
 URL:        https://github.com/Wunderfitz/harbour-zasterbanker

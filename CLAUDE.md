@@ -893,7 +893,7 @@ One qmake project at the root, as in Fernschreiber and Chronograph: `src/`,
 
   ```sh
   K=~/SailfishOS/vmshare/ssh/private_keys/sdk
-  R=~/git/build-harbour-zasterbanker-5.1.0.11-i486/RPMS/harbour-zasterbanker-0.5.0-1.i486.rpm
+  R=~/git/build-harbour-zasterbanker-5.1.0.11-i486/RPMS/harbour-zasterbanker-0.5.1-1.i486.rpm
   scp -i $K -P 2223 $R root@127.0.0.1:/tmp/
   ssh -i $K -p 2223 root@127.0.0.1 "rpm -U --force /tmp/$(basename $R) && rm /tmp/$(basename $R)"
   ```
@@ -1013,7 +1013,7 @@ checked on every push.
 - **Jobs**: version → libraries (per architecture) → tests (per architecture) → build of the four
   packages (4.6 aarch64 and armv7hl, 5.1 aarch64 and i486), each followed by
   Harbour's validation (`mb2 check`, as `sfdk check`) → release. The RPMs are
-  renamed after their target (`harbour-zasterbanker-0.5.0-1.sfos5.1.aarch64.rpm`),
+  renamed after their target (`harbour-zasterbanker-0.5.1-1.sfos5.1.aarch64.rpm`),
   as the 4.6 and 5.1 aarch64 packages would share a file name.
 - **A nightly's Release is `0.<UTC time>`**, e.g. `0.202611082222`, so that the
   release it precedes (`-1`) installs over it as an update. Harbour's validation
@@ -1056,9 +1056,11 @@ checked on every push.
     Made with libqrencode as `qrencode -s 8 -m 2` would, and checked by
     decoding it with zbar.
   - Known limit: Harpoon compares the installed package's version with the
-    tag and ignores the release field, so a test build `0.5.0-0.<date>` counts
-    as release 0.5.0 already installed. Testers install that release once by
-    hand (the README says so); later releases are offered.
+    tag and ignores the release field, so a test build `0.6.0-0.<date>` counts
+    as release 0.6.0 already installed. Testers install that release once by
+    hand (the README says so); later releases are offered. Not so for the first
+    release: the test builds before it were 0.5.0, the release is 0.5.1
+    (project owner, 2026-12-06), so Harpoon offers it as an update.
 
 ### Development device
 
@@ -1368,13 +1370,15 @@ project unless the owner says so.
 
 ## Roadmap
 
-**Release** (project owner's decision, 2026-11-08): the app is in an early
-testing phase for brave users, with a testing and development group on Telegram
-(linked in the README), where the RPMs for testing are shared. It will be published in the Jolla Store, on OpenRepos and
-as a GitHub release once it has proven to work with banks across several
-backends; so far Atruvia banks, the DKB, Sparkassen, Deutsche Bank,
-Postbank, comdirect, ING and Consorsbank have been tried (2026-11-15).
-GitHub releases are made for [Harpoon](#continuous-integration) as well.
+**Release**: the first release, **0.5.1**, was tagged on 2026-12-06 as a GitHub
+release (project owner's decision, after testers reported no bugs for weeks;
+0.5.1 rather than 0.5.0, the version of all test builds before it). Atruvia
+banks, the DKB, Sparkassen, Deutsche Bank, Postbank, comdirect, ING and
+Consorsbank had been tried (2026-11-15). The Jolla Store and OpenRepos are to
+follow (planned 2026-11-08, once the app worked with banks across several
+backends). GitHub releases are made for [Harpoon](#continuous-integration) as
+well. Test builds for what comes next are shared in the testing and
+development group on Telegram (linked in the README).
 
 Iterations are decided one at a time by the project owner. Known so far:
 

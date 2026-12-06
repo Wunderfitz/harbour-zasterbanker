@@ -67,7 +67,7 @@ const int TRANSACTION_DAYS = 90;
 // AqBanking's name for this application; it keys the app's own settings group.
 const char APP_NAME[] = "ZasterBanker";
 // Sent to the bank with every dialog, at most five characters. Bump with the spec.
-const char FINTS_APP_VERSION[] = "0.5";
+const char FINTS_APP_VERSION[] = "0.5.1";
 const char DATA_FILE[] = "aqbanking.zbs";
 const int MAX_TAN_METHODS = 32;
 // FinTS allows 32 characters for the name of a TAN medium.
