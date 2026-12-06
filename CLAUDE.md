@@ -1067,12 +1067,23 @@ checked on every push.
 **The Jolla Phone (2026) is this project's default development device**
 (set by the project owner on 2026-11-03). It runs Sailfish OS 5.2.0.22 on
 aarch64 and is registered in the SDK as device `"Jolla Phone (2026)"`
-(`defaultuser@192.168.178.177`, key `~/.ssh/qtc_id7`). It gets the **5.1
-aarch64** build, deployed from that build directory:
+(`defaultuser@192.168.178.20` since 2026-12-06, key `~/.ssh/qtc_id7`). It
+gets the **5.1 aarch64** build, deployed from that build directory:
 
 ```sh
 cd ~/git/build-harbour-zasterbanker-5.1.0.11-aarch64
 ~/SailfishOS/bin/sfdk -c target=SailfishOS-5.1.0.11-aarch64 -c device="Jolla Phone (2026)" deploy --sdk
+```
+
+An RPM from elsewhere (a release's, say) is installed the way `deploy --sdk`
+does it, through the phone's installation handler, which asks the owner to
+confirm on the phone. `pkcon install-local` over SSH fails at once with
+"Failed to obtain authentication", as polkit finds no session to ask in.
+
+```sh
+scp -i ~/.ssh/qtc_id7 <rpm> defaultuser@192.168.178.20:/tmp/
+ssh -i ~/.ssh/qtc_id7 defaultuser@192.168.178.20 \
+    'export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u)/dbus/user_bus_socket; sdk-deploy-rpm /tmp/<rpm>; rm /tmp/<rpm>'
 ```
 
 This is the project owner's own phone with their real bank access on it:
@@ -1367,6 +1378,19 @@ project unless the owner says so.
   without spaces, and expanded on a tap; "Copy debug log" said "Copied". Not
   seen: the clipboard's content, FinTS messages of a real bank in the log (the
   emulator has none; the engine tests cover the masking of made-up ones).
+- **2026-12-06, release 0.5.1** (tag `0.5.1`, run 47705914021): every job
+  passed, tests on all three architectures and Harbour's validation of all four
+  packages included. The four RPMs downloaded from the release: named
+  `harbour-zasterbanker-0.5.1-1.sfos<4.6|5.1>.<arch>.rpm`, version `0.5.1-1`,
+  the right architecture, digests as GitHub lists them, the app, bank list,
+  AqBanking's data and translations inside, only allowed `Requires` (the 5.1
+  ones need glibc 2.34, the 4.6 ones not), the registration number in place of
+  the placeholder, the 0.5.1 changelog entry. One build provenance attestation
+  (SLSA v1, `build.yml` at `refs/tags/0.5.1`, in Sigstore's transparency log)
+  names all four, as GitHub's attestation API finds by digest. The release
+  notes have the changelog entry and which package to take. Installed on the
+  development device over the 0.5.0-1 build, after the owner's confirmation on
+  the phone; not tried in Harpoon yet.
 
 ## Roadmap
 
